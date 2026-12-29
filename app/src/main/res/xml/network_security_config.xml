@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 默认仅允许 HTTPS -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- 交大 jAccount / 教务登录跳转链中存在 http:// 中间重定向，放行交大域 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">sjtu.edu.cn</domain>
+    </domain-config>
+</network-security-config>

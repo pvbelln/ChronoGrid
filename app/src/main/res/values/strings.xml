@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">唤醒课表·交大版</string>
+    <string name="widget_today_name">今日课表 (深度美化)</string>
+    <string name="widget_today_desc">支持自定义背景色、底纹、透明度的今日/明日课程滚动清单</string>
+    <string name="widget_week_name">本周全局课表 (深度美化)</string>
+    <string name="widget_week_desc">横轴星期、纵轴时间，支持10种底纹与全维度透明度的桌面周课表</string>
+    <string name="widget_empty_courses">今日与明日均无排课，享受校园时光 ✨</string>
+    <string name="action_refresh">刷新小组件</string>
+</resources>
