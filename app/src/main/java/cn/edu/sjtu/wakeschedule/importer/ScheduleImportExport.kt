@@ -18,7 +18,7 @@ import java.time.format.DateTimeFormatter
 @Serializable
 data class ScheduleBackupBundle(
     val formatVersion: Int = 1,
-    val appName: String = "WakeSchedule-SJTU",
+    val appName: String = "ChronoGrid",
     val scheduleName: String,
     val startDateEpochDay: Long,
     val totalWeeks: Int,
@@ -66,7 +66,7 @@ object ScheduleImportExport {
         if (trimmed.contains("\"kbList\"")) {
             val sjtu = SjtuJwParser.parseKbListJson(trimmed, targetScheduleId, palette)
             return ScheduleBackupBundle(
-                scheduleName = sjtu.suggestedScheduleName ?: "上海交大导入课表",
+                scheduleName = sjtu.suggestedScheduleName ?: "SJTU 导入课表",
                 startDateEpochDay = java.time.LocalDate.now().toEpochDay(),
                 totalWeeks = 18,
                 timeSchemeName = "",
@@ -235,7 +235,7 @@ object ScheduleImportExport {
         val sb = StringBuilder()
         sb.append("BEGIN:VCALENDAR\r\n")
         sb.append("VERSION:2.0\r\n")
-        sb.append("PRODID:-//WakeSchedule SJTU//CN\r\n")
+        sb.append("PRODID:-//ChronoGrid//CN\r\n")
         sb.append("CALSCALE:GREGORIAN\r\n")
         sb.append("X-WR-CALNAME:${escapeIcsText(schedule.name)}\r\n")
         sb.append("X-WR-TIMEZONE:Asia/Shanghai\r\n")
@@ -262,7 +262,7 @@ object ScheduleImportExport {
                 ).joinToString("\\n")
 
                 sb.append("BEGIN:VEVENT\r\n")
-                sb.append("UID:wakeschedule-${schedule.id}-${course.id}-w$week-${uidCounter++}@sjtu.edu.cn\r\n")
+                sb.append("UID:chronogrid-${schedule.id}-${course.id}-w$week-${uidCounter++}@chronogrid.app\r\n")
                 sb.append("DTSTAMP:$dtStamp\r\n")
                 sb.append("DTSTART;TZID=Asia/Shanghai:$dtStart\r\n")
                 sb.append("DTEND;TZID=Asia/Shanghai:$dtEnd\r\n")

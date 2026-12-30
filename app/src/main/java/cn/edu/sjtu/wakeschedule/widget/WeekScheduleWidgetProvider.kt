@@ -198,7 +198,7 @@ object WeekWidgetRenderer {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             textAlign = Paint.Align.RIGHT
         }
-        val scheduleTitle = schedule?.name ?: "上海交大课表"
+        val scheduleTitle = schedule?.name ?: "我的课表"
         canvas.drawText(scheduleTitle, pad, pad + 14f * effDensity, titlePaint)
         canvas.drawText("第 $currentWeek 周 ↻", w - pad, pad + 14f * effDensity, weekBadgePaint)
 

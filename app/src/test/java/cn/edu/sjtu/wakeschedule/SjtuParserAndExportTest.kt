@@ -26,7 +26,7 @@ class SjtuParserAndExportTest {
             rawContent = DefaultTimeSchemes.SAMPLE_SJTU_KBLIST_JSON,
             scheduleId = 1L
         )
-        assertEquals("交大 2026-2027 秋季学期", result.suggestedScheduleName)
+        assertEquals("2026-2027 秋季学期", result.suggestedScheduleName)
         assertEquals(10, result.courses.size)
 
         // 验证同名课程获得完全一致的颜色分配

@@ -118,7 +118,7 @@ fun WakeScheduleRootApp(vm: MainViewModel = viewModel()) {
 
                 composable("import_export") {
                     SjtuImportExportScreen(
-                        activeScheduleName = uiState.activeSchedule?.name ?: "上海交大课表",
+                        activeScheduleName = uiState.activeSchedule?.name ?: "我的课表",
                         onBack = { navController.popBackStack() },
                         onImportSjtuRaw = { raw, asNew, onDone ->
                             vm.importFromSjtuContent(raw, importAsNewSchedule = asNew, onSuccess = onDone)

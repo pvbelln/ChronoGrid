@@ -101,13 +101,13 @@ fun AboutScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "唤醒课表·交大版",
+                        text = "拾光课表",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.ExtraBold
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "WakeSchedule SJTU",
+                        text = "ChronoGrid",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -127,7 +127,7 @@ fun AboutScreen(
                     }
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "轻巧、无广告、支持深度美化的上海交通大学专属课程表",
+                        text = "轻巧、无广告、支持深度美化的原生课程表应用",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -141,8 +141,8 @@ fun AboutScreen(
                     modifier = Modifier.padding(16.dp)
                 ) {
                     Text("核心特性", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-                    FeatureItem("支持上海交大教学信息服务网 (i.sjtu.edu.cn) 一键登录导入")
-                    FeatureItem("支持 JSON 完整备份、Excel CSV（兼容 WakeUp）与系统日历 .ics 导入导出")
+                    FeatureItem("支持教务系统一键登录导入（教务导入目前仅支持 SJTU i.sjtu.edu.cn）")
+                    FeatureItem("支持 JSON 完整备份、通用 Excel CSV 与系统日历 .ics 导入导出")
                     FeatureItem("支持自定义每节课开始时间、持续时间并另存为多套时间方案")
                     FeatureItem("课表主界面与今日/周课表桌面小组件深度美化（颜色、10种底纹、全维度透明度）")
                     FeatureItem("支持课前 0–30 分钟系统通知上课提醒、整天调课与三档精准删课")
@@ -166,7 +166,7 @@ fun AboutScreen(
                         Text("隐私与数据安全", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                     }
                     Text(
-                        text = "所有课表、时间方案与主题配置均存储在本地设备中。导入课表时通过系统 WebView 直连上海交大官方教务系统，不收集、不上传任何 jAccount 凭证或个人排课数据。",
+                        text = "所有课表、时间方案与主题配置均存储在本地设备中。教务导入功能目前仅支持 SJTU，登录时通过系统 WebView 直连官方教务系统，不收集、不上传任何账号凭证或个人排课数据。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 19.sp
@@ -181,14 +181,16 @@ fun AboutScreen(
                     modifier = Modifier.padding(16.dp)
                 ) {
                     Text("版本与更新记录", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-                    InfoLine("应用包名", BuildConfig.APPLICATION_ID)
+                    InfoLine("应用名称", "拾光课表 (ChronoGrid)")
+                    InfoLine("教务导入支持", "目前仅支持 SJTU (i.sjtu.edu.cn)")
                     InfoLine("当前版本", "v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})")
                     InfoLine("支持系统", "Android 8.0 (API 26) 及以上")
                     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    ChangelogRow("v1.2.2", "更名为「拾光课表 (ChronoGrid)」，清理关联品牌文案")
                     ChangelogRow("v1.2.1", "新增关于页面；精简顶栏右上角按钮并收纳至更多菜单")
                     ChangelogRow("v1.2.0", "新增课前 0–30 分钟系统通知上课提醒与测试通知")
                     ChangelogRow("v1.1.0", "新增全局删除二次确认、课程三档精准删除与整天调课")
-                    ChangelogRow("v1.0.0", "首发上海交大教务导入、自定义时间方案、10种底纹与双桌面小组件")
+                    ChangelogRow("v1.0.0", "首发课程表核心视图、SJTU 教务导入、自定义时间方案、10种底纹与双桌面小组件")
                 }
             }
 

@@ -73,7 +73,7 @@ abstract class AppDatabase : RoomDatabase() {
                 val defaultStartMonday = todayMonday.minusWeeks(7)
                 val scheduleId = dao.insertSchedule(
                     ScheduleEntity(
-                        name = "上海交大课表",
+                        name = "我的课表",
                         startDateEpochDay = defaultStartMonday.toEpochDay(),
                         totalWeeks = 18,
                         timeSchemeId = defaultSchemeId,

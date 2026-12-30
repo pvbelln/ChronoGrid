@@ -86,7 +86,7 @@ object SjtuJwParser {
                             "16" -> "夏季学期"
                             else -> "学期"
                         }
-                        suggestedName = "交大 $yearLabel $termLabel"
+                        suggestedName = "$yearLabel $termLabel"
                     }
                 }
 

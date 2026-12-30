@@ -22,7 +22,7 @@ enum class WeekType(val code: Int, val label: String) {
 @Serializable
 enum class TimeAxisMode(val label: String) {
     PROPORTIONAL_TIME("真实时间比例轴"),
-    WAKEUP_CLASSIC("WakeUp 经典节次轴")
+    WAKEUP_CLASSIC("经典等高节次轴")
 }
 
 @Serializable

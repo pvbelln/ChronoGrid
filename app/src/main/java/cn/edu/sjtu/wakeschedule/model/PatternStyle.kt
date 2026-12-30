@@ -13,5 +13,5 @@ enum class PatternStyle(val label: String, val subtitle: String) {
     CROSS_SPARKLE("十字星芒", "手账风星点十字"),
     HEX_HONEYCOMB("蜂巢晶格", "科技感六边形纹理"),
     FROSTED_GRAIN("宣纸噪点", "温润磨砂纸质颗粒"),
-    ACADEMIC_CREST("书院回纹", "交大学术几何暗纹")
+    ACADEMIC_CREST("书院回纹", "古典学术几何暗纹")
 }

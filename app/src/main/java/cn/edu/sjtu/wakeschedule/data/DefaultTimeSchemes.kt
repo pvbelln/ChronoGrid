@@ -4,7 +4,7 @@ import cn.edu.sjtu.wakeschedule.data.entity.TimeSlotEntity
 
 object DefaultTimeSchemes {
 
-    const val SJTU_SCHEME_NAME = "上海交大标准作息 (14节)"
+    const val SJTU_SCHEME_NAME = "SJTU 标准作息 (14节)"
     const val STANDARD_12_SCHEME_NAME = "常规高校作息 (12节)"
 
     /**

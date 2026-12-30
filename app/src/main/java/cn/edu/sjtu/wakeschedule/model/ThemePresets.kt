@@ -18,9 +18,9 @@ object ThemePresets {
     val palettes: List<CoursePalette> = listOf(
         CoursePalette(
             id = "sjtu_academic",
-            name = "交大紫气色板",
+            name = "绯红学院色板",
             colors = listOf(
-                0xFFC8161D, // 交大红
+                0xFFC8161D, // 绯红
                 0xFF2B5B84, // 思源蓝
                 0xFF2E7D6B, // 东川青
                 0xFF7B4B94, // 紫气紫
@@ -87,8 +87,8 @@ object ThemePresets {
     val presets: List<ThemePreset> = listOf(
         ThemePreset(
             id = "sjtu_crimson",
-            name = "交大紫气·清雅白",
-            description = "思源红点缀清雅暖白渐变，搭配手账圆点暗纹",
+            name = "绯红清雅·暖白",
+            description = "典雅绯红点缀清雅暖白渐变，搭配手账圆点暗纹",
             config = ThemeConfig(
                 presetId = "sjtu_crimson",
                 backgroundMode = BackgroundMode.GRADIENT,

@@ -233,7 +233,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 require(parsed.courses.isNotEmpty()) { "未解析到任何有效排课记录，请确认当前学期已有排课" }
 
                 val sjtuSchemeId = state.timeSchemes.firstOrNull {
-                    it.name.contains("上海交大")
+                    it.name.contains("SJTU") || it.name.contains("上海交大")
                 }?.id ?: state.activeSchedule?.timeSchemeId ?: state.timeSchemes.first().id
 
                 val targetScheduleId = if (importAsNewSchedule || state.activeSchedule == null) {
@@ -242,7 +242,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         ?: todayMonday.minusWeeks(7)
                     val scheduleTitle = overrideScheduleName?.takeIf { it.isNotBlank() }
                         ?: parsed.suggestedScheduleName
-                        ?: "上海交大导入课表"
+                        ?: "SJTU 导入课表"
                     val maxWeek = maxOf(18, parsed.courses.maxOfOrNull { it.endWeek } ?: 18)
                     repo.createSchedule(
                         name = scheduleTitle,
@@ -262,7 +262,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val extra = if (parsed.practicalNotes.isNotEmpty()) {
                     "（另含实践课 ${parsed.practicalNotes.size} 门）"
                 } else ""
-                postMessage("成功导入交大课表：$distinctCount 门课程，共 ${parsed.courses.size} 个排课时段$extra")
+                postMessage("成功导入课表：$distinctCount 门课程，共 ${parsed.courses.size} 个排课时段$extra")
                 onSuccess?.invoke()
             }.onFailure { e ->
                 postMessage("导入失败：${e.message}")
@@ -274,7 +274,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         importFromSjtuContent(
             rawContent = DefaultTimeSchemes.SAMPLE_SJTU_KBLIST_JSON,
             importAsNewSchedule = asNewSchedule,
-            overrideScheduleName = "上海交大示例课表"
+            overrideScheduleName = "示例课表"
         )
     }
 
@@ -595,7 +595,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 postMessage("桌面启动器未响应固定请求，请长按手机桌面空白处在小组件列表中添加")
             }
         } else {
-            postMessage("请长按手机桌面空白处，在桌面小部件中找到「唤醒课表·交大版」拖出即可")
+            postMessage("请长按手机桌面空白处，在桌面小部件中找到「拾光课表」拖出即可")
         }
     }
 

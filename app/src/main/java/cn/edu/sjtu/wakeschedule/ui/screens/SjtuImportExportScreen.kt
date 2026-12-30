@@ -116,7 +116,7 @@ fun SjtuImportExportScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("交大教务导入与多格式导出", fontWeight = FontWeight.Bold) },
+                title = { Text("课表导入与导出", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
@@ -134,7 +134,7 @@ fun SjtuImportExportScreen(
                 Tab(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    text = { Text("交大教务网 (i.sjtu.edu.cn)") }
+                    text = { Text("教务导入 (仅SJTU)") }
                 )
                 Tab(
                     selected = selectedTab == 1,
@@ -271,7 +271,7 @@ private fun SjtuWebViewImportTab(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "1. 在下方完成 jAccount 登录 → 2. 选择学年学期 → 3. 点击提取",
+                        text = "教务一键导入目前仅支持 SJTU (i.sjtu.edu.cn)：1. 登录 jAccount → 2. 选学年学期 → 3. 提取",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
@@ -349,7 +349,7 @@ private fun SjtuWebViewImportTab(
                         ) {
                             Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("一键提取交大课表", fontWeight = FontWeight.Bold)
+                            Text("一键提取课表", fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -488,11 +488,11 @@ private fun MultiFormatImportExportTab(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.School, contentDescription = null, tint = Color(0xFFC8161D))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("上海交大标准示例课表体验", fontWeight = FontWeight.Bold)
+                    Text("内置示例课表体验", fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "内置 10 门按 i.sjtu.edu.cn 正方 kbList 规范构造的交大真实课程（含东上院/下院/陈瑞球楼、单双周、晚间 11-13 节连排），无需登录即可一键测试全部界面与小组件美化效果。",
+                    text = "内置 10 门示例课程（含单双周、晚间 11-13 节连排），无需登录即可一键测试全部界面与桌面小组件美化效果。",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(modifier = Modifier.height(10.dp))
@@ -501,7 +501,7 @@ private fun MultiFormatImportExportTab(
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC8161D)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("一键载入上海交大示例课表")
+                    Text("一键载入示例课表")
                 }
             }
         }
@@ -554,7 +554,7 @@ private fun MultiFormatImportExportTab(
                 Button(onClick = onTriggerImportJson, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("从 JSON 备份或交大 kbList 文件导入 (.json)")
+                    Text("从 JSON 备份或教务数据文件导入 (.json)")
                 }
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                 Row(
@@ -568,7 +568,7 @@ private fun MultiFormatImportExportTab(
                 OutlinedButton(onClick = onTriggerImportCsv, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("从 CSV 表格导入（兼容 WakeUp CSV）")
+                    Text("从 CSV 表格导入（支持标准与单列周数格式）")
                 }
             }
         }
@@ -579,7 +579,7 @@ private fun MultiFormatImportExportTab(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.padding(16.dp)
             ) {
-                Text("离线粘贴交大教务 JSON / 网页 HTML 导入", fontWeight = FontWeight.Bold)
+                Text("离线粘贴教务 JSON / 网页 HTML 导入（仅支持 SJTU）", fontWeight = FontWeight.Bold)
                 Text(
                     "在电脑浏览器登录 i.sjtu.edu.cn 后，可将 xskbcx_cxXsKb.html 接口返回的 JSON 或课表页面 HTML 粘贴至下方直接解析：",
                     style = MaterialTheme.typography.bodySmall,

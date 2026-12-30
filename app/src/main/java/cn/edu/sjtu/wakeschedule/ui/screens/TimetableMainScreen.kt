@@ -328,7 +328,7 @@ fun TimetableMainScreen(
                 today = LocalDate.now(),
                 displayedWeek = displayedWeek,
                 actualCurrentWeek = currentWeek,
-                scheduleName = schedule?.name ?: "上海交大课表",
+                scheduleName = schedule?.name ?: "我的课表",
                 reminderSummary = if (theme.reminderConfig.enabled) {
                     if (theme.reminderConfig.minutesBefore == 0) "准点" else "前${theme.reminderConfig.minutesBefore}分"
                 } else "未开启",
@@ -509,7 +509,7 @@ private fun WakeUpTopHeader(
                 Icon(Icons.Default.Add, contentDescription = "添加课程", tint = headerTextColor, modifier = Modifier.size(22.dp))
             }
             IconButton(onClick = onNavigateImport, modifier = Modifier.size(38.dp)) {
-                Icon(Icons.Default.CloudDownload, contentDescription = "交大教务导入与导出", tint = headerTextColor, modifier = Modifier.size(21.dp))
+                Icon(Icons.Default.CloudDownload, contentDescription = "课表导入与导出", tint = headerTextColor, modifier = Modifier.size(21.dp))
             }
             Box {
                 IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(38.dp)) {
@@ -933,13 +933,13 @@ private fun WeekTimetablePage(
                         modifier = Modifier.padding(22.dp)
                     ) {
                         Text(
-                            text = "欢迎使用 唤醒课表·交大版",
+                            text = "欢迎使用 拾光课表",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "支持从上海交大教学信息服务网 (i.sjtu.edu.cn) 一键导入课表，或自由定制颜色、底纹、透明度与桌面小组件。",
+                            text = "支持深度定制课表与桌面小组件的颜色、底纹和透明度；教务网一键导入目前仅支持 SJTU (i.sjtu.edu.cn)。",
                             style = MaterialTheme.typography.bodySmall,
                             textAlign = TextAlign.Center,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -950,14 +950,14 @@ private fun WeekTimetablePage(
                             colors = ButtonDefaults.buttonColors(containerColor = accentColor),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("从上海交大教务网 (i.sjtu.edu.cn) 导入")
+                            Text("从教务网导入 (目前仅支持 SJTU)")
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                         OutlinedButton(
                             onClick = onLoadSjtuSample,
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("一键载入交大示例课表体验")
+                            Text("一键载入示例课表体验")
                         }
                     }
                 }
